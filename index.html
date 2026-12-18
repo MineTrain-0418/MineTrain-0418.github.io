@@ -77,12 +77,33 @@ section{padding:64px 0}
 .line div{position:relative;margin-bottom:22px}
 .line div::before{content:"";position:absolute;left:-39px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--gold);border:4px solid var(--ink)}
 .line b{display:block;font-family:"Dela Gothic One";font-weight:400;color:var(--pink)}
+
+/* now */
+.route{display:flex;align-items:stretch;gap:0;margin:0 0 28px;flex-wrap:wrap}
+.route div{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:10px 16px;box-shadow:4px 4px 0 var(--ink);flex:1;min-width:190px}
+.route b{display:block;font-family:"Dela Gothic One";font-weight:400;color:var(--pink)}
+.route i{width:28px;align-self:center;height:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px)}
+.projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px;align-items:start}
+.proj{background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}
+.proj summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:14px 16px}
+.proj summary::-webkit-details-marker{display:none}
+.proj summary::after{content:"＋";margin-left:auto;font-weight:900;color:var(--pink);font-size:1.3rem}
+.proj[open] summary::after{content:"－"}
+.pn{font-family:"Dela Gothic One";flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--pink);transform:rotate(-4deg)}
+.c1 .pn{background:var(--teal)}.c2 .pn{background:var(--sun)}.c3 .pn{background:#7a5af5}
+.pt{font-weight:900;line-height:1.4}
+.pt small{display:block;font-size:.72rem;color:#6a5a7a;letter-spacing:.06em}
+.proj p{margin:0;padding:0 18px 8px;font-size:.95rem}
+.proj dl{margin:0;padding:6px 18px 18px;display:grid;grid-template-columns:6.5em 1fr;gap:6px 10px;font-size:.9rem}
+.proj dt{font-weight:900;color:var(--pink)}.proj dd{margin:0}
+.note2{font-size:.85rem;opacity:.7;margin-top:14px}
+@media(max-width:760px){.proj dl{grid-template-columns:1fr}.route i{display:none}.route div{margin-bottom:10px}}
 footer{background:var(--night);color:#d9ccf0;text-align:center;padding:36px 20px 48px}
 footer a{color:var(--gold);font-weight:700}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>TATSUYA PARK</b><a href="#guide">ゲストガイド</a><a href="#thesis">論文</a><a href="#works">制作物</a><a href="#history">歩み</a><a href="#exit">出口</a></div></nav>
+<nav><div class="wrap"><b>TATSUYA PARK</b><a href="#guide">ゲストガイド</a><a href="#thesis">論文</a><a href="#works">制作物</a><a href="#now">取り組み中</a><a href="#history">歩み</a><a href="#exit">出口</a></div></nav>
 
 <header class="hero">
 <div class="wrap">
@@ -141,8 +162,30 @@ footer a{color:var(--gold);font-weight:700}
 </div>
 </div></section>
 
+<section id="now"><div class="wrap">
+<div class="sign"><span class="no">AREA 04</span><h2>いま取り組んでいること</h2></div>
+<p class="lead">大学院の修了課題として、10のテーマ候補を考えています。10案すべてを実現できるかは未定で、まず着手し、進めながら絞り込んでいきます。方針は「企画書1枚で終わらせず、3D空間・マップ・書籍など実際に形にする」ことです。</p>
+<div class="route">
+<div><b>2026年4月</b>大学院に入学</div><i></i>
+<div><b>2027年12月〜2028年1月</b>修了課題を提出</div><i></i>
+<div><b>2028年3月</b>修了</div>
+</div>
+<div class="projs">
+<details class="proj c1"><summary><span class="pn">01</span><span class="pt"><small>空間設計</small>潔癖症の人が楽しめるテーマパーク設計</span></summary><p>トイレや動線、エリア分けなど、多くのパークに導入できる汎用的な設計を考えます。</p><dl><dt>問い</dt><dd>潔癖症の人はテーマパークのどこに不便や不快を感じるのか。そこから克服の方法を探る。</dd><dt>アプローチ</dt><dd>汎用的な設計を検討し、生成AIも活用する。</dd><dt>形にするもの</dt><dd>Unreal EngineやUnityで3D空間を作り、安心感や混雑の少なさを体感できる形にする。</dd></dl></details>
+<details class="proj c2"><summary><span class="pn">02</span><span class="pt"><small>事業開発 × 3D空間</small>『ニンテンドーランド』シミュレーション</span></summary><p>将来作りたいテーマパークを、資金・道具・人が揃えば作るだけという段階まで具体化します。</p><dl><dt>ビジネス</dt><dd>事業提案書に加え、組織・会計・マーケティングを体系化。資金調達や契約、価格設計まで検討する。</dd><dt>コンテンツ</dt><dd>Unreal Engineで空間とアトラクションを3Dで構築。グッズやフードの施策も形にする。</dd><dt>両面の視点</dt><dd>購入画面やアプリ、交通機関と連携したパック旅行、工期や計画まで、ゲストと運営の両面でシミュレーションする。</dd></dl></details>
+<details class="proj c3"><summary><span class="pn">03</span><span class="pt"><small>書籍</small>はじめての書籍プロジェクト</span></summary><p>論文ではなく、世に出せる品質の書籍として独自の視点をまとめます。修了までに30〜50冊程度を目指しています。</p><dl><dt>内容</dt><dd>卒業論文を細分化し、絶叫マシン・フード・ホラーアトラクションの歴史などを書く。芸能界やテレビ番組にも広げる。</dd><dt>理由</dt><dd>扱う情報量が多く、複雑な内容をわかりやすく伝えたい。</dd><dt>進め方</dt><dd>目次を書き出し中。出版社へのエントリーも検討している。</dd></dl></details>
+<details class="proj c0"><summary><span class="pn">04</span><span class="pt"><small>データ × 地図</small>ローカル路線バス乗り継ぎの旅データベース</span></summary><p>約20年続く番組のルートを、一つの地図にまとめます。</p><dl><dt>課題</dt><dd>ルートを地図上でまとめたものがない。廃線で変わった区間や、別の回で重なるルートが見えにくい。</dd><dt>内容</dt><dd>本編に加え、各シリーズのルートを一つのマップに表示する。</dd><dt>分析</dt><dd>通過した城・温泉などの名所の数や、総移動距離を集計する。</dd></dl></details>
+<details class="proj c1"><summary><span class="pn">05</span><span class="pt"><small>Webサイト開発</small>マルチバースマップ制作</span></summary><p>情報をあえて2次元の地図に押し込むことで、これまで見えなかった関係を可視化するWebサイトです。</p><dl><dt>仕組み</dt><dd>地球のイメージのトップ画面でカテゴリを選ぶと、スポットにアイコンとふきだしが立つ。</dd><dt>カテゴリ例</dt><dd>美術品、世界遺産、オリンピック開催地、城、温泉、山、建築、ゆるキャラ、郷土料理など。</dd><dt>狙い</dt><dd>世界や日本全国の関係を、一元的に見られる形にする。</dd></dl></details>
+<details class="proj c2"><summary><span class="pn">06</span><span class="pt"><small>地域研究 × 書籍</small>東京都多摩地域の現代考古学</span></summary><p>郷土資料館の展示を横断して読み解き、昔の出来事を今の暮らしにつなげます。</p><dl><dt>現代の多摩</dt><dd>令和の今、東京で住むならどこか。交通、住みやすさ、家賃を整理する。</dd><dt>調査方法</dt><dd>ほぼ全ての郷土資料館・博物館を訪れて展示を撮影し、AIで分析して時代ごとに各市を比較する。</dd><dt>形にするもの</dt><dd>書籍、絵巻物風のオリジナル年表、解説スライド。</dd></dl></details>
+<details class="proj c3"><summary><span class="pn">07</span><span class="pt"><small>教育</small>テーマパーク演習の授業資料作成</span></summary><p>グループでオリジナルのテーマパークを作る演習授業の、素材一式を作ります。</p><dl><dt>授業設計</dt><dd>6人1組で、アトラクションやフードなどに分かれて調べ、共有する縦割り学習を繰り返す。</dd><dt>資料</dt><dd>進行資料、テーブルごとの配布資料、Googleドライブでの運営マニュアル。</dd><dt>公開方針</dt><dd>営利目的ではなく、自由に組み替えて使える素材として提供する。</dd></dl></details>
+<details class="proj c0"><summary><span class="pn">08</span><span class="pt"><small>心理学</small>オンライン授業での顔出し・チャット発言の心理</span></summary><p>日本のZoom授業を対象に、顔出しやマイク、チャット発言の心理を分析します。</p><dl><dt>観察</dt><dd>カメラをオンにする時の緊張、ブレイクアウトルームでの無言、チャットに書くか否かなどの行動の違い。</dd><dt>問い</dt><dd>発言を促しても少数にとどまるのはなぜか。出席の合言葉には反応しても、質問には反応しないのはなぜか。</dd><dt>方法</dt><dd>学術研究の形で整理する。</dd></dl></details>
+<details class="proj c1"><summary><span class="pn">09</span><span class="pt"><small>理論化 × シミュレーション</small>大規模イベントの運営設計の理論化</span></summary><p>コンサートや花火大会、航空祭などの誘導・混雑対策を体系化し、3D映像で示します。</p><dl><dt>問い</dt><dd>混雑とは何か。オペレーションに正解はあるか。事前の準備と当日の臨機応変のどちらが重要か。</dd><dt>理論</dt><dd>群集心理、行列理論、数理モデルを活用する。</dd><dt>成果</dt><dd>規模別の人の流れを、Unreal Engineなどで映像化する。</dd></dl></details>
+<details class="proj c2"><summary><span class="pn">10</span><span class="pt"><small>価格戦略 × 論文</small>ダイナミックプライシングの正解と不正解</span></summary><p>価格変動制の導入は正解なのかを、売上だけでなく満足度も含めて検証します。</p><dl><dt>問い</dt><dd>平日を安く休日を高くする価格は、混雑の平準化に効くのか。導入する業態としない業態は何が違うのか。</dd><dt>評価指標</dt><dd>売上高だけでは成否は測れない。満足度を含む独自の指標を設計する。</dd><dt>検証</dt><dd>導入の有無で売上・満足度・長期的な企業の利益にどれだけ差が出るかを比べる。</dd></dl></details>
+</div>
+<p class="note2">各カードをクリックすると、問いや進め方が開きます。</p>
+</div></section>
 <section id="history" style="background:var(--paper)"><div class="wrap">
-<div class="sign"><span class="no">AREA 04</span><h2>これまでの歩み</h2></div>
+<div class="sign"><span class="no">AREA 05</span><h2>これまでの歩み</h2></div>
 <div class="line">
 <div><b>2023年12月</b>東京ディズニーシーで、ゲストコントロールキャストとして働き始める</div>
 <div><b>2025年度</b>卒業論文『テーマパークの総合的研究』を執筆</div>
