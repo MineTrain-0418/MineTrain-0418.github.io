@@ -3,35 +3,161 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>たつやのポートフォリオ</title>
+<title>たつやのテーマパーク | ポートフォリオ</title>
+<meta name="description" content="テーマパークを研究・開発している研究者、たつやのポートフォリオ。卒業論文、制作物、経歴を公開しています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:"Yu Gothic UI","Hiragino Sans",sans-serif;color:#222;background:#fffdf9;line-height:1.9}
-main{max-width:760px;margin:0 auto;padding:32px 20px}
-h1{font-size:2rem;margin:0 0 4px}
-h2{font-size:1.2rem;border-left:6px solid #d9601a;padding-left:10px;margin-top:40px}
-img{width:100%;height:auto;margin-top:20px}
-a{color:#0a6c8f}
-small{color:#666}
+:root{--ink:#2b1d3a;--night:#2a1b4d;--sun:#ff8a3d;--pink:#ff5d8f;--gold:#ffc83d;--teal:#19b5a5;--cream:#fff7e8;--paper:#fffdf6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Zen Maru Gothic","Yu Gothic UI","Hiragino Sans",sans-serif;color:var(--ink);background:var(--cream);line-height:1.85}
+h1,h2,h3{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.3;margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+/* bulbs */
+.bulbs{height:14px;background:radial-gradient(circle at 10px 7px,var(--gold) 0 4px,transparent 5px) 0 0/28px 14px repeat-x;filter:drop-shadow(0 0 4px #ffc83d)}
+@media (prefers-reduced-motion:no-preference){.bulbs{animation:blink 1.6s steps(2,jump-none) infinite}@keyframes blink{50%{opacity:.55}}}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--night);color:#fff}
+nav .wrap{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-top:10px;padding-bottom:10px}
+nav b{font-family:"Dela Gothic One";margin-right:auto;color:var(--gold);font-size:1.05rem}
+nav a{text-decoration:none;font-weight:700;font-size:.9rem;padding:4px 12px;border-radius:99px}
+nav a:hover{background:var(--pink)}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#2a1b4d 0%,#7a3b86 45%,#ff6f6f 75%,#ffb347 100%);padding:70px 0 110px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;position:relative;z-index:2}
+.eyebrow{display:inline-block;background:var(--gold);color:var(--ink);font-weight:900;padding:2px 14px;border-radius:99px;font-size:.85rem;letter-spacing:.12em}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);margin:16px 0 10px;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.hero p{font-size:1.1rem;margin:0 0 22px;max-width:30em}
+.btn{display:inline-block;text-decoration:none;font-weight:900;padding:12px 24px;border-radius:99px;background:var(--gold);color:var(--ink);box-shadow:0 5px 0 #c98f00;margin:0 10px 12px 0;transition:transform .15s}
+.btn:hover{transform:translateY(2px)}
+.btn.alt{background:#fff;box-shadow:0 5px 0 #c9b9d8}
+.frame{border:8px solid #fff;border-radius:18px;box-shadow:0 14px 0 rgba(0,0,0,.2);transform:rotate(2deg);background:#fff;overflow:hidden}
+.frame img{display:block;width:100%;height:auto}
+.frame small{display:block;color:#6a5a7a;font-size:.72rem;padding:4px 10px;text-align:right}
+.wheel{position:absolute;right:-90px;bottom:-130px;width:420px;opacity:.25;z-index:1}
+@media (prefers-reduced-motion:no-preference){.wheel{animation:spin 90s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+.ground{position:absolute;left:0;right:0;bottom:0;height:60px;background:repeating-linear-gradient(90deg,var(--night) 0 40px,#3b2a66 40px 80px);z-index:1}
+/* sections */
+section{padding:64px 0}
+.sign{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.sign .no{background:var(--pink);color:#fff;font-family:"Dela Gothic One";padding:6px 14px;border-radius:10px;transform:rotate(-3deg);box-shadow:0 4px 0 #b02f5f;white-space:nowrap}
+.sign h2{font-size:clamp(1.5rem,4vw,2.2rem)}
+.lead{max-width:44em;margin:0 0 26px}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:22px}
+/* ticket */
+.ticket{display:grid;grid-template-columns:200px 1fr;background:var(--paper);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.ticket .stub{background:var(--sun);color:#fff;padding:20px;text-align:center;border-right:4px dashed var(--ink);display:flex;flex-direction:column;justify-content:center;gap:4px}
+.ticket .stub b{font-family:"Dela Gothic One";font-size:1.6rem}
+.ticket dl{margin:0;padding:20px 24px;display:grid;grid-template-columns:7.5em 1fr;gap:8px 12px}
+.ticket dt{font-weight:900;color:var(--pink)}
+.ticket dd{margin:0}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.ticket{grid-template-columns:1fr}.ticket .stub{border-right:0;border-bottom:4px dashed var(--ink)}.ticket dl{grid-template-columns:1fr}}
+/* attractions grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.att{position:relative;padding-top:34px}
+.att .tag{position:absolute;top:-14px;left:18px;background:var(--teal);color:#fff;font-weight:900;font-size:.78rem;padding:3px 12px;border-radius:99px;border:3px solid var(--ink)}
+.att h3{font-size:1.2rem;margin-bottom:8px}
+.att p{margin:0;font-size:.95rem}
+.att.a2 .tag{background:var(--pink)}.att.a3 .tag{background:var(--sun)}.att.a4 .tag{background:#7a5af5}
+/* thesis */
+.thesis{background:var(--night);color:#fff}
+.thesis .sign h2{color:#fff}
+.parts{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.parts a{display:flex;gap:16px;align-items:center;text-decoration:none;background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px;border:3px solid var(--gold);transition:transform .15s,box-shadow .15s}
+.parts a:hover{transform:translateX(6px);box-shadow:-6px 0 0 var(--pink)}
+.parts .n{font-family:"Dela Gothic One";background:var(--gold);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none}
+.parts .t{font-weight:900}
+.parts .go{margin-left:auto;font-weight:900;color:var(--pink);white-space:nowrap}
+.note{font-size:.85rem;opacity:.8;margin-top:14px}
+/* timeline */
+.line{border-left:6px dotted var(--pink);margin:0 0 0 14px;padding:0 0 0 26px}
+.line div{position:relative;margin-bottom:22px}
+.line div::before{content:"";position:absolute;left:-39px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--gold);border:4px solid var(--ink)}
+.line b{display:block;font-family:"Dela Gothic One";font-weight:400;color:var(--pink)}
+footer{background:var(--night);color:#d9ccf0;text-align:center;padding:36px 20px 48px}
+footer a{color:var(--gold);font-weight:700}
 </style>
 </head>
 <body>
-<main>
-<h1>たつや</h1>
-<p>テーマパークを研究・開発している研究者</p>
-<img src="profile.png" alt="夕暮れのテーマパークでノートを持つ人物のイラスト">
-<small>画像はGeminiで生成したイメージです。</small>
+<nav><div class="wrap"><b>TATSUYA PARK</b><a href="#guide">ゲストガイド</a><a href="#thesis">論文</a><a href="#works">制作物</a><a href="#history">歩み</a><a href="#exit">出口</a></div></nav>
 
-<h2>専門</h2>
-<p>テーマパーク工学（仕組み・オペレーションなど）／日本遊園地学会 所属</p>
+<header class="hero">
+<div class="wrap">
+<div>
+<span class="eyebrow">WELCOME TO MY PARK</span>
+<h1>たつやの<br>テーマパークへ、ようこそ</h1>
+<p>テーマパークを研究・開発している研究者です。仕組みとオペレーションから、パークの面白さを考えています。</p>
+<a class="btn" href="#thesis">卒業論文を読む</a><a class="btn alt" href="#works">制作物を見る</a>
+</div>
+<div class="frame"><img src="profile.png" alt="夕暮れのテーマパークでノートを持つ人物のイラスト"><small>画像はGeminiで生成したイメージです</small></div>
+</div>
+<svg class="wheel" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2"><circle r="90"/><circle r="8"/><path d="M0 -90V90M-90 0H90M-64 -64L64 64M-64 64L64 -64M-83 -34L83 34M-83 34L83 -34M-34 -83L34 83M34 -83L-34 83"/></g><g fill="#fff"><circle cx="0" cy="-90" r="7"/><circle cx="90" cy="0" r="7"/><circle cx="0" cy="90" r="7"/><circle cx="-90" cy="0" r="7"/><circle cx="64" cy="-64" r="7"/><circle cx="64" cy="64" r="7"/><circle cx="-64" cy="64" r="7"/><circle cx="-64" cy="-64" r="7"/></g></svg>
+<div class="ground"></div>
+</header>
+<div class="bulbs"></div>
 
-<h2>研究</h2>
-<p>卒業論文『テーマパークの総合的研究』（全1,906ページ）</p>
+<section id="guide"><div class="wrap">
+<div class="sign"><span class="no">AREA 01</span><h2>ゲストガイド</h2></div>
+<p class="lead">まずは、このパークの案内人の紹介です。</p>
+<div class="ticket">
+<div class="stub"><span>ADMIT ONE</span><b>たつや</b><span>テーマパーク工学</span></div>
+<dl>
+<dt>肩書き</dt><dd>テーマパークを研究・開発している研究者</dd>
+<dt>専門</dt><dd>テーマパーク工学（仕組み・オペレーションなど）</dd>
+<dt>所属</dt><dd>日本遊園地学会</dd>
+<dt>経歴</dt><dd>2023年12月〜2026年4月　東京ディズニーシーでゲストコントロールキャスト</dd>
+<dt>研究</dt><dd>卒業論文『テーマパークの総合的研究』（全1,906ページ）</dd>
+<dt>最近</dt><dd>ディズニーを離れて、いろいろなテーマパークを巡っています。サンリオピューロランドにハマり中です。</dd>
+<dt>次の目的地</dt><dd>富士急ハイランド、東京ドイツ村、東武ワールドスクウェア</dd>
+</dl>
+</div>
+</div></section>
 
-<h2>最近</h2>
-<p>いろいろなテーマパークを巡っています。次の目的地は東京ドイツ村と東武ワールドスクウェアです。</p>
+<section class="thesis" id="thesis"><div class="wrap">
+<div class="sign"><span class="no">AREA 02</span><h2>論文アトラクション</h2></div>
+<p class="lead">卒業論文『テーマパークの総合的研究』を、5つの部に分けて公開しています。読みたい部を選んでください。PDFはブラウザでそのまま開きます。</p>
+<ul class="parts">
+<li><a href="thesis/part1.pdf"><span class="n">1</span><span class="t">第1部　テーマパーク概論</span><span class="go">読む →</span></a></li>
+<li><a href="thesis/part2.pdf"><span class="n">2</span><span class="t">第2部　テーマパーク研究</span><span class="go">読む →</span></a></li>
+<li><a href="thesis/part3.pdf"><span class="n">3</span><span class="t">第3部　エンターテインメント・主要産業とテーマパークの融合：共創経済の構造分析</span><span class="go">読む →</span></a></li>
+<li><a href="thesis/part4.pdf"><span class="n">4</span><span class="t">第4部　テーマパークの定義</span><span class="go">読む →</span></a></li>
+<li><a href="thesis/part5.pdf"><span class="n">5</span><span class="t">第5部　新規テーマパーク建設計画書</span><span class="go">読む →</span></a></li>
+</ul>
+<p class="note">ファイルが大きいため、開くまで少し時間がかかります。無断での転載はご遠慮ください。</p>
+</div></section>
 
-<h2>気になっていること</h2>
-<p><a href="https://www.pref.kanagawa.jp/docs/m8u/meta_tenji.html">神奈川県のメタバース展覧会「かながわ“ともいきアート”ワールド2026」</a></p>
-</main>
+<section id="works"><div class="wrap">
+<div class="sign"><span class="no">AREA 03</span><h2>制作物エリア</h2></div>
+<p class="lead">研究だけでなく、自分でパークや本、地図をつくっています。</p>
+<div class="grid">
+<article class="card att"><span class="tag">架空のパーク</span><h3>NEO GOTHAM</h3><p>架空のテーマパーク「NEO GOTHAM」を企画。コンセプト、アトラクション、マップ、制作資料までをまとめています。</p></article>
+<article class="card att a2"><span class="tag">Webサイト</span><h3>マルチバースマップ</h3><p>OpenStreetMapとLeafletの上に、自分で登録したスポットをカテゴリ別に表示する地図サイトです。</p></article>
+<article class="card att a3"><span class="tag">書籍</span><h3>テーマパーク書籍シリーズ</h3><p>基礎シリーズ全10巻と、テーマ別の歴史シリーズ「TCH」を執筆中です。</p></article>
+<article class="card att a4"><span class="tag">講義</span><h3>テーマパーク概論セミナー</h3><p>「大人のためのテーマパーク入門」など、テーマパークを初めて学ぶ人に向けた講義資料をつくっています。</p></article>
+<article class="card att"><span class="tag">構想</span><h3>任天堂ランド</h3><p>固有の体験を、地域に分散させ、少人数で運営する。そんな任天堂のテーマパークを構想しています。</p></article>
+</div>
+</div></section>
+
+<section id="history" style="background:var(--paper)"><div class="wrap">
+<div class="sign"><span class="no">AREA 04</span><h2>これまでの歩み</h2></div>
+<div class="line">
+<div><b>2023年12月</b>東京ディズニーシーで、ゲストコントロールキャストとして働き始める</div>
+<div><b>2025年度</b>卒業論文『テーマパークの総合的研究』を執筆</div>
+<div><b>2026年4月</b>ディズニーでの勤務を終え、デジタルハリウッド大学大学院に進学</div>
+<div><b>2026年12月</b>授業課題でこのポートフォリオを公開</div>
+<div><b>これから</b>いろいろなテーマパークを巡りながら、本と研究にまとめていきます</div>
+</div>
+</div></section>
+
+<div class="bulbs"></div>
+<footer id="exit">
+<p style="font-family:'Dela Gothic One';font-size:1.3rem;margin:0 0 8px;color:#fff">THANK YOU FOR VISITING</p>
+<p>またのお越しをお待ちしています。</p>
+<p><a href="https://github.com/MineTrain-0418">GitHub: MineTrain-0418</a></p>
+<p style="font-size:.8rem;opacity:.7">© 2026 たつや</p>
+</footer>
 </body>
 </html>
